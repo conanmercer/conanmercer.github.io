@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "gulp css && gulp minify-js",
-    "dev": "gulp serve",
+    "dev": "gulp watch",
     "clean": "rm -rf _site node_modules/.cache",
     "update": "npm update"
   },

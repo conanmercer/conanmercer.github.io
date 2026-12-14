@@ -1,9 +1,9 @@
 import gulp from 'gulp';
-const { parallel, src} = gulp;
+const { parallel, src, watch: gulpWatch } = gulp;
 import csso from 'gulp-csso';
 import uglify from 'gulp-uglify';
 import concat from 'gulp-concat';
-import dartSass from 'sass';
+import * as dartSass from 'sass';
 import gulpSass from 'gulp-sass';
 const sass = gulpSass(dartSass);
 import plumber from 'gulp-plumber';
@@ -80,12 +80,12 @@ function js() {
 }
 
 function watchFiles() {
-	watch('src/styles/**/*.scss', parallel(css))
+	gulpWatch('src/styles/**/*.scss', parallel(css))
 		.on('change', browserReload());
-	watch('src/js/**/*.js', parallel(js))
-	watch('src/fonts/**/*.{tff,woff,woff2}', parallel(fonts))
-	watch('src/img/**/*.{jpg,png,gif}', parallel(minifyImages))
-	watch(['*html', '_includes/*html', '_layouts/*.html'])
+	gulpWatch('src/js/**/*.js', parallel(js))
+	gulpWatch('src/fonts/**/*.{tff,woff,woff2}', parallel(fonts))
+	gulpWatch('src/img/**/*.{jpg,png,gif}', parallel(minifyImages))
+	gulpWatch(['*html', '_includes/*html', '_layouts/*.html'])
 		.on('change', browserReload());
 }
 

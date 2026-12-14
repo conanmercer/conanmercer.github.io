@@ -1,3 +1,5 @@
+@use "vars" as *;
+
 .site-nav {
   width: calc(100% - 32px);
   max-width: 640px;
